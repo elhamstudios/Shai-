@@ -34,6 +34,9 @@
     .no{background:linear-gradient(135deg,#ed4164,#c20e49)}
     .retry{background:linear-gradient(135deg,#ed55a5,#b80e68);margin-top:12px}
     .tiny{font-size:11px;color:#a55b82;margin:18px 0 0}
+    .password-input{width:100%;max-width:270px;padding:14px 16px;border:1.5px solid #edb7d3;border-radius:14px;font:600 16px 'DM Sans',sans-serif;text-align:center;color:#713052;background:#fff;margin:10px 0 4px;outline:none}
+    .password-input:focus{border-color:#c41471;box-shadow:0 0 0 3px #c4147120}
+    .error{font-size:12px;color:#c20e49;min-height:18px;margin:8px 0 0}
     .count{font-size:clamp(72px,20vw,100px);font-weight:800;line-height:1;color:#c41471;text-shadow:0 5px 20px #d83c8830}
     .ring{width:170px;height:170px;border-radius:50%;border:8px solid #f6c6df;border-top-color:#e79b36;border-right-color:#d52b83;display:grid;place-items:center;margin:18px auto;animation:spin 1s linear infinite}
     @keyframes spin{to{transform:rotate(360deg)}}
@@ -63,6 +66,16 @@
       <div class="buttons"><button class="yes" id="yesBtn">YES ❤️</button><button class="no" id="noBtn">NO 🙈</button></div>
       <p class="tiny">P.S. There is only one correct answer. 😂</p>
     </section>
+    <section class="card hidden" id="lock">
+      <p class="eyebrow">One little security check 🔐</p>
+      <h1>Only SHAI can unlock this 💌</h1>
+      <div class="art">🗝️💗</div>
+      <p class="intro">What's the password?</p>
+      <p class="tiny">Hint: your celebrity husband. 😂⚽</p>
+      <input class="password-input" id="passwordInput" type="password" placeholder="Enter the password" autocomplete="off" aria-label="Password">
+      <button class="retry" id="unlockBtn">UNLOCK MY MESSAGE ❤️</button>
+      <p class="error" id="passwordError" aria-live="polite"></p>
+    </section>
     <section class="card hidden" id="nope">
       <p class="eyebrow">Oh nooo 😭</p><h1>Why did you click no?!</h1>
       <div class="art">🐱 🥺 🐶</div>
@@ -89,15 +102,24 @@
       </div>
       <div class="signature">Here's to us making more memories. 🥂</div>
     </section>
-    <p class="footer">A little something to make you smile • 2027 ✨</p>
+    <p class="footer">A little something to make you smile • 2027 ✨<br>Thoughtfully built by <strong>The Gwenzies</strong> ❤️</p>
   </main>
   <script>
-    const screens=['welcome','nope','countdown','reveal'];
+    const screens=['welcome','lock','nope','countdown','reveal'];
     function show(id){screens.forEach(s=>document.getElementById(s).classList.toggle('hidden',s!==id));}
-    document.getElementById('yesBtn').addEventListener('click',()=>{
-      show('countdown');let n=8;const out=document.getElementById('count');out.textContent=n;
-      const timer=setInterval(()=>{n--;out.textContent=n;if(n<=0){clearInterval(timer);show('reveal');burst();}},850);
-    });
+    document.getElementById('yesBtn').addEventListener('click',()=>{show('lock');document.getElementById('passwordInput').value='';document.getElementById('passwordError').textContent='';});
+    function unlock(){
+      const value=document.getElementById('passwordInput').value.trim();
+      if(value.toLowerCase()==='bellingham'){
+        show('countdown');let n=8;const out=document.getElementById('count');out.textContent=n;
+        const timer=setInterval(()=>{n--;out.textContent=n;if(n<=0){clearInterval(timer);show('reveal');burst();}},850);
+      }else{
+        document.getElementById('passwordError').textContent='Not quite 😂 Try the hint again!';
+        document.getElementById('passwordInput').select();
+      }
+    }
+    document.getElementById('unlockBtn').addEventListener('click',unlock);
+    document.getElementById('passwordInput').addEventListener('keydown',e=>{if(e.key==='Enter')unlock();});
     document.getElementById('noBtn').addEventListener('click',()=>show('nope'));
     document.getElementById('retryBtn').addEventListener('click',()=>show('welcome'));
     function floatHeart(){const el=document.createElement('span');el.className='float';el.textContent=['💗','💕','✨','💖','🌸'][Math.floor(Math.random()*5)];el.style.left=Math.random()*100+'vw';el.style.fontSize=(14+Math.random()*18)+'px';el.style.animationDuration=(7+Math.random()*7)+'s';document.body.appendChild(el);setTimeout(()=>el.remove(),14500);}
