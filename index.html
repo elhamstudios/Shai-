@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#21052f">
+  <meta name="description" content="A little New Year surprise for Shai.">
+  <title>A Little Surprise for Shai ❤️</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700&display=swap');
+    :root{--plum:#260633;--pink:#ff5da8;--rose:#b70d60;--cream:#fffaff;--ink:#8b1552}
+    *{box-sizing:border-box}
+    html,body{margin:0;min-height:100%;font-family:'DM Sans',sans-serif}
+    body{min-height:100svh;overflow-x:hidden;color:#fff;background:radial-gradient(ellipse at 50% 10%,#54106a 0,#310741 42%,#170321 100%);display:grid;place-items:center;padding:22px 15px;position:relative}
+    body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.5;background-image:radial-gradient(#fff 1px,transparent 1.5px),radial-gradient(#ff9bd0 1px,transparent 1.5px);background-size:83px 83px,127px 127px;background-position:0 0,37px 49px;animation:twinkle 4s ease-in-out infinite alternate}
+    @keyframes twinkle{from{opacity:.2}to{opacity:.65}}
+    .glow{position:fixed;width:260px;height:260px;border-radius:50%;filter:blur(75px);opacity:.22;background:#ff36a0;top:10%;left:-110px;pointer-events:none}
+    .glow.two{top:auto;left:auto;right:-120px;bottom:5%;background:#a23bff}
+    .page{width:min(100%,440px);position:relative;z-index:1;text-align:center}
+    .brand{font-size:clamp(25px,7vw,34px);font-weight:800;line-height:1.12;letter-spacing:-1.2px;color:#e8ff45;text-shadow:0 3px 22px #e8ff4538;margin:0 0 22px}
+    .brand span{display:block;font-size:15px;letter-spacing:3px;text-transform:uppercase;color:#ffd8ed;margin-top:8px;font-weight:600}
+    .card{background:rgba(255,250,255,.97);color:var(--ink);border:1px solid #ffffffb5;border-radius:25px;padding:30px 23px 25px;box-shadow:0 18px 60px #08000c70,0 0 35px #ff5da824;min-height:390px;display:flex;flex-direction:column;align-items:center;justify-content:center;animation:arrive .7s cubic-bezier(.2,.8,.2,1) both}
+    @keyframes arrive{from{opacity:0;transform:translateY(18px) scale(.97)}to{opacity:1;transform:none}}
+    .eyebrow{font-size:12px;font-weight:800;letter-spacing:2px;text-transform:uppercase;color:#c13b80;margin:0 0 12px}
+    h1{font-family:'Playfair Display',serif;font-size:clamp(26px,7vw,34px);line-height:1.2;margin:0 0 12px;color:#8e1457}
+    .intro{font-size:16px;line-height:1.55;font-weight:700;margin:0 auto 12px;max-width:310px}
+    .art{font-size:65px;line-height:1.3;margin:8px 0 15px;filter:drop-shadow(0 7px 8px #b70d6020);animation:bob 2.5s ease-in-out infinite}
+    @keyframes bob{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-7px) rotate(2deg)}}
+    .buttons{display:flex;gap:13px;justify-content:center;flex-wrap:wrap;margin-top:12px;width:100%}
+    button{font:800 14px 'DM Sans',sans-serif;border:0;border-radius:999px;padding:14px 30px;min-width:112px;cursor:pointer;color:white;box-shadow:0 7px 17px #00000018;transition:transform .18s,filter .18s}
+    button:active{transform:scale(.96)}
+    button:hover{filter:brightness(1.07);transform:translateY(-2px)}
+    .yes{background:linear-gradient(135deg,#43d879,#18ad61)}
+    .no{background:linear-gradient(135deg,#ed4164,#c20e49)}
+    .retry{background:linear-gradient(135deg,#ed55a5,#b80e68);margin-top:12px}
+    .tiny{font-size:11px;color:#a55b82;margin:18px 0 0}
+    .count{font-size:clamp(72px,20vw,100px);font-weight:800;line-height:1;color:#c41471;text-shadow:0 5px 20px #d83c8830}
+    .ring{width:170px;height:170px;border-radius:50%;border:8px solid #f6c6df;border-top-color:#e79b36;border-right-color:#d52b83;display:grid;place-items:center;margin:18px auto;animation:spin 1s linear infinite}
+    @keyframes spin{to{transform:rotate(360deg)}}
+    .ring strong{animation:spinBack 1s linear infinite}
+    @keyframes spinBack{to{transform:rotate(-360deg)}}
+    .letter{font-size:14px;line-height:1.75;text-align:left;color:#713052;white-space:pre-line;margin:14px 0 0}
+    .letter p{margin:0 0 13px}
+    .signature{font-family:'Playfair Display',serif;font-size:21px;color:#b20e68;text-align:center;margin-top:18px}
+    .hidden{display:none!important}
+    .footer{font-size:11px;color:#e8c8efb8;margin:17px 0 0;letter-spacing:.3px}
+    .float{position:fixed;bottom:-35px;z-index:0;pointer-events:none;animation:floatUp linear forwards;opacity:.8}
+    @keyframes floatUp{to{transform:translateY(-110vh) rotate(35deg);opacity:0}}
+    .spark{position:absolute;pointer-events:none;color:#ffd5ec;animation:sparkle 1.8s ease-in-out infinite alternate}
+    @keyframes sparkle{from{opacity:.25;transform:scale(.7)}to{opacity:1;transform:scale(1.2)}}
+    @media(max-width:380px){.card{padding:25px 17px;min-height:370px}.letter{font-size:13.5px}button{min-width:105px;padding:13px 23px}}
+    @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important}}
+  </style>
+</head>
+<body>
+  <div class="glow"></div><div class="glow two"></div>
+  <main class="page">
+    <div class="brand">A LITTLE NEW YEAR SURPRISE<span>made just for you ✨</span></div>
+    <section class="card" id="welcome">
+      <p class="eyebrow">Before 2027 begins…</p>
+      <p class="intro">I made something special for you to start 2027. Would you like to see? 💌</p>
+      <div class="art" aria-hidden="true">🐻 💗 🐰</div>
+      <div class="buttons"><button class="yes" id="yesBtn">YES ❤️</button><button class="no" id="noBtn">NO 🙈</button></div>
+      <p class="tiny">P.S. There is only one correct answer. 😂</p>
+    </section>
+    <section class="card hidden" id="nope">
+      <p class="eyebrow">Oh nooo 😭</p><h1>Why did you click no?!</h1>
+      <div class="art">🐱 🥺 🐶</div>
+      <p class="intro">You have to see this surprise! Give me another chance. 😂</p>
+      <button class="retry" id="retryBtn">TRY AGAIN 💗</button>
+    </section>
+    <section class="card hidden" id="countdown">
+      <p class="eyebrow">A little moment for us…</p><h1>Counting down to 2027 with you</h1>
+      <div class="ring"><strong class="count" id="count">8</strong></div>
+      <p class="tiny">Close your eyes, make a wish before it hits zero. ✨</p>
+    </section>
+    <section class="card hidden" id="reveal">
+      <p class="eyebrow">A note from me to you</p>
+      <h1>Happy New Year, SHAI! ❤️</h1>
+      <div class="art" aria-hidden="true">💐💗✨</div>
+      <div class="letter" id="letter">
+        <p>It's funny how life introduces you to certain people when you least expect it. I met you at camp, and little did I know that you'd become one of the people I'd remember long after the camp was over.</p>
+        <p>You made my last night at camp precious and memorable, and somehow, even the nights that followed became special in their own way. Those are memories I genuinely wouldn't trade for anything.</p>
+        <p>I'm honestly grateful that our paths crossed. Your presence, your laughter and the little moments we've shared have made a bigger impact than you probably realise.</p>
+        <p>As we step into 2027, I wish you nothing but happiness, success, good health, answered prayers and countless reasons to smile. May this year be kind to you and bring you closer to everything you've been dreaming of.</p>
+        <p>Thank you for being one of the unexpected highlights of my year. And please, remain the same SHAI I know. Don't let 2027 get to your head. 😂❤️</p>
+        <p>I hope we make even more beautiful memories this year. And who knows, maybe some of those memories will be even more unforgettable than the ones from camp. 😉</p>
+        <p>Happy New Year once again, SHAI. You really are a special person. ❤️</p>
+      </div>
+      <div class="signature">Here's to us making more memories. 🥂</div>
+    </section>
+    <p class="footer">A little something to make you smile • 2027 ✨</p>
+  </main>
+  <script>
+    const screens=['welcome','nope','countdown','reveal'];
+    function show(id){screens.forEach(s=>document.getElementById(s).classList.toggle('hidden',s!==id));}
+    document.getElementById('yesBtn').addEventListener('click',()=>{
+      show('countdown');let n=8;const out=document.getElementById('count');out.textContent=n;
+      const timer=setInterval(()=>{n--;out.textContent=n;if(n<=0){clearInterval(timer);show('reveal');burst();}},850);
+    });
+    document.getElementById('noBtn').addEventListener('click',()=>show('nope'));
+    document.getElementById('retryBtn').addEventListener('click',()=>show('welcome'));
+    function floatHeart(){const el=document.createElement('span');el.className='float';el.textContent=['💗','💕','✨','💖','🌸'][Math.floor(Math.random()*5)];el.style.left=Math.random()*100+'vw';el.style.fontSize=(14+Math.random()*18)+'px';el.style.animationDuration=(7+Math.random()*7)+'s';document.body.appendChild(el);setTimeout(()=>el.remove(),14500);}
+    setInterval(floatHeart,850);for(let i=0;i<9;i++)setTimeout(floatHeart,i*180);
+    function burst(){for(let i=0;i<45;i++){const el=document.createElement('span');el.className='float';el.textContent=['💖','✨','💕','🌸','🎉'][i%5];el.style.left=(Math.random()*100)+'vw';el.style.fontSize=(16+Math.random()*22)+'px';el.style.animationDuration=(3+Math.random()*4)+'s';document.body.appendChild(el);setTimeout(()=>el.remove(),7500);}}
+  </script>
+</body>
+</html>
